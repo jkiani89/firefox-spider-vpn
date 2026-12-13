@@ -1,7 +1,7 @@
 # Puts the WARP engine (core/internal/warp) where the build scripts look for
 # it: third_party/aether/<dir>/aether (aether.exe on Windows). The engine is
 # Aether built without Tor, Psiphon or the pluggable transports by the
-# spider-build workflow of spider-org/Aether, from the release named below.
+# arman-build workflow of arman-org/Aether, from the release named below.
 # Every archive is checked against the SHA-256 pinned here, so a release
 # that changed fails the build instead of shipping something else. A new
 # engine: a new tag there, then RELEASE and the checksums here.
@@ -22,7 +22,7 @@ runs:
     - shell: bash
       env:
         PLATFORMS: ${{ inputs.platforms }}
-        RELEASE: https://github.com/spider-org/Aether/releases/download/spider-v2.4.0-1
+        RELEASE: https://github.com/arman-org/Aether/releases/download/arman-v2.4.0-1
       run: |
         set -euo pipefail
         pinned() {
