@@ -1312,11 +1312,15 @@ class _PhoneHome extends StatelessWidget {
                 children: [
                   const AppLogo(size: 28),
                   const SizedBox(width: 8),
-                  Text(
-                    l.appTitle,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w700,
-                      color: p.text,
+                  Flexible(
+                    child: Text(
+                      l.appTitle,
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 1,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                        color: p.text,
+                      ),
                     ),
                   ),
                 ],
