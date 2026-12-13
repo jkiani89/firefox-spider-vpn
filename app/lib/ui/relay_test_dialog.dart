@@ -138,19 +138,41 @@ class _RelayTestDialogState extends State<_RelayTestDialog> {
         ? l.relayTestPassed
         : l.relayTestFailed;
     final copy = TextButton.icon(
+      style: TextButton.styleFrom(
+        visualDensity: VisualDensity.compact,
+        padding: const EdgeInsets.symmetric(horizontal: 8),
+      ),
       onPressed: _report.isEmpty
           ? null
           : () => Clipboard.setData(ClipboardData(text: _report)),
-      icon: const Icon(Icons.copy_all_outlined),
-      label: Text(l.relayTestCopy, textAlign: TextAlign.center),
+      icon: const Icon(Icons.copy_all_outlined, size: 18),
+      label: Text(
+        l.relayTestCopy,
+        textAlign: TextAlign.center,
+        overflow: TextOverflow.ellipsis,
+        maxLines: 1,
+      ),
     );
     final retry = TextButton(
+      style: TextButton.styleFrom(
+        visualDensity: VisualDensity.compact,
+        padding: const EdgeInsets.symmetric(horizontal: 8),
+      ),
       onPressed: _running ? null : () => _run(),
-      child: Text(l.retry, textAlign: TextAlign.center),
+      child: Text(
+        l.retry,
+        textAlign: TextAlign.center,
+        overflow: TextOverflow.ellipsis,
+        maxLines: 1,
+      ),
     );
     final close = FilledButton(
+      style: FilledButton.styleFrom(
+        visualDensity: VisualDensity.compact,
+        padding: const EdgeInsets.symmetric(horizontal: 8),
+      ),
       onPressed: () => Navigator.pop(context),
-      child: Text(l.close),
+      child: Text(l.close, overflow: TextOverflow.ellipsis, maxLines: 1),
     );
     return AlertDialog(
       insetPadding: EdgeInsets.symmetric(
@@ -160,7 +182,7 @@ class _RelayTestDialogState extends State<_RelayTestDialog> {
       actionsPadding: compact ? const EdgeInsets.fromLTRB(16, 0, 16, 16) : null,
       title: Text(l.relayTestTitle),
       content: SizedBox(
-        width: 720,
+        width: math.min(720, MediaQuery.sizeOf(context).width),
         height: math.min(480, MediaQuery.sizeOf(context).height * .58),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -181,8 +203,14 @@ class _RelayTestDialogState extends State<_RelayTestDialog> {
                         ? StatusColors.good
                         : theme.colorScheme.error,
                   ),
-                const SizedBox(width: 10),
-                Expanded(child: Text(text)),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    text,
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 2,
+                  ),
+                ),
               ],
             ),
             const SizedBox(height: 8),
